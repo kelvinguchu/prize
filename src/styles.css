@@ -1,0 +1,334 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:is(.dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Prize Energy palette
+   Built from the two brand constants:
+     brand-700  #373dab  -> oklch(0.427 0.173 273.8)
+     volt-500   #81cf01  -> oklch(0.774 0.213 131.5)
+   Every other step holds the source hue and moves only lightness/chroma, so
+   tints and shades stay in the same family as the logo. Steel is the neutral
+   ramp, tinted toward the brand hue at very low chroma so greys never read
+   cold against the indigo.
+--------------------------------------------------------------------------- */
+
+/*
+ * The palette and type roles live in a plain @theme (not @theme inline) so the
+ * custom properties are emitted at runtime and can be referenced directly from
+ * hand-written CSS, not only through generated utilities.
+ */
+@theme {
+  /* Type roles */
+  --font-display: 'Archivo Variable', 'Inter Variable', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-heading: var(--font-display);
+
+  /* Brand — indigo */
+  --color-brand-50: oklch(0.972 0.014 273.8);
+  --color-brand-100: oklch(0.941 0.031 273.8);
+  --color-brand-200: oklch(0.885 0.059 273.8);
+  --color-brand-300: oklch(0.809 0.096 273.8);
+  --color-brand-400: oklch(0.706 0.146 273.8);
+  --color-brand-500: oklch(0.585 0.196 273.8);
+  --color-brand-600: oklch(0.505 0.209 273.8);
+  --color-brand-700: oklch(0.427 0.173 273.8);
+  --color-brand-800: oklch(0.363 0.14 273.8);
+  --color-brand-900: oklch(0.302 0.108 273.8);
+  --color-brand-950: oklch(0.221 0.075 273.8);
+
+  /* Volt — lime signal */
+  --color-volt-50: oklch(0.981 0.031 131.5);
+  --color-volt-100: oklch(0.96 0.062 131.5);
+  --color-volt-200: oklch(0.925 0.107 131.5);
+  --color-volt-300: oklch(0.878 0.155 131.5);
+  --color-volt-400: oklch(0.826 0.192 131.5);
+  --color-volt-500: oklch(0.774 0.213 131.5);
+  --color-volt-600: oklch(0.672 0.186 131.5);
+  --color-volt-700: oklch(0.552 0.15 131.5);
+  --color-volt-800: oklch(0.455 0.121 131.5);
+  --color-volt-900: oklch(0.386 0.099 131.5);
+  --color-volt-950: oklch(0.276 0.07 131.5);
+
+  /* Steel — brand-tinted neutrals */
+  --color-steel-50: oklch(0.984 0.003 273.8);
+  --color-steel-100: oklch(0.968 0.005 273.8);
+  --color-steel-200: oklch(0.928 0.008 273.8);
+  --color-steel-300: oklch(0.876 0.012 273.8);
+  --color-steel-400: oklch(0.712 0.018 273.8);
+  --color-steel-500: oklch(0.566 0.021 273.8);
+  --color-steel-600: oklch(0.462 0.023 273.8);
+  --color-steel-700: oklch(0.382 0.024 273.8);
+  --color-steel-800: oklch(0.288 0.026 273.8);
+  --color-steel-900: oklch(0.216 0.028 273.8);
+  --color-steel-950: oklch(0.146 0.026 273.8);
+}
+
+/*
+ * Semantic shadcn tokens stay inline: they point at the :root / .dark variables
+ * above so a theme switch re-resolves them.
+ */
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.216 0.028 273.8);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.216 0.028 273.8);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.216 0.028 273.8);
+
+  /* Primary is the logo indigo. */
+  --primary: oklch(0.427 0.173 273.8);
+  --primary-foreground: oklch(0.984 0.003 273.8);
+
+  /* Secondary is the logo lime — it carries dark text, never white. */
+  --secondary: oklch(0.774 0.213 131.5);
+  --secondary-foreground: oklch(0.276 0.07 131.5);
+
+  --muted: oklch(0.968 0.005 273.8);
+  --muted-foreground: oklch(0.462 0.023 273.8);
+  --accent: oklch(0.972 0.014 273.8);
+  --accent-foreground: oklch(0.363 0.14 273.8);
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.928 0.008 273.8);
+  --input: oklch(0.928 0.008 273.8);
+  --ring: oklch(0.585 0.196 273.8);
+
+  /* Charts run brand -> volt so any data viz stays inside the identity. */
+  --chart-1: oklch(0.427 0.173 273.8);
+  --chart-2: oklch(0.585 0.196 273.8);
+  --chart-3: oklch(0.706 0.146 273.8);
+  --chart-4: oklch(0.672 0.186 131.5);
+  --chart-5: oklch(0.774 0.213 131.5);
+
+  --sidebar: oklch(0.984 0.003 273.8);
+  --sidebar-foreground: oklch(0.216 0.028 273.8);
+  --sidebar-primary: oklch(0.427 0.173 273.8);
+  --sidebar-primary-foreground: oklch(0.984 0.003 273.8);
+  --sidebar-accent: oklch(0.972 0.014 273.8);
+  --sidebar-accent-foreground: oklch(0.363 0.14 273.8);
+  --sidebar-border: oklch(0.928 0.008 273.8);
+  --sidebar-ring: oklch(0.585 0.196 273.8);
+}
+
+.dark {
+  --background: oklch(0.161 0.031 273.8);
+  --foreground: oklch(0.968 0.005 273.8);
+
+  --card: oklch(0.221 0.045 273.8);
+  --card-foreground: oklch(0.968 0.005 273.8);
+  --popover: oklch(0.221 0.045 273.8);
+  --popover-foreground: oklch(0.968 0.005 273.8);
+
+  --primary: oklch(0.706 0.146 273.8);
+  --primary-foreground: oklch(0.181 0.055 273.8);
+
+  --secondary: oklch(0.774 0.213 131.5);
+  --secondary-foreground: oklch(0.276 0.07 131.5);
+
+  --muted: oklch(0.253 0.036 273.8);
+  --muted-foreground: oklch(0.746 0.026 273.8);
+  --accent: oklch(0.288 0.055 273.8);
+  --accent-foreground: oklch(0.941 0.031 273.8);
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.706 0.146 273.8);
+
+  --chart-1: oklch(0.809 0.096 273.8);
+  --chart-2: oklch(0.706 0.146 273.8);
+  --chart-3: oklch(0.585 0.196 273.8);
+  --chart-4: oklch(0.826 0.192 131.5);
+  --chart-5: oklch(0.672 0.186 131.5);
+
+  --sidebar: oklch(0.221 0.045 273.8);
+  --sidebar-foreground: oklch(0.968 0.005 273.8);
+  --sidebar-primary: oklch(0.706 0.146 273.8);
+  --sidebar-primary-foreground: oklch(0.181 0.055 273.8);
+  --sidebar-accent: oklch(0.288 0.055 273.8);
+  --sidebar-accent-foreground: oklch(0.941 0.031 273.8);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.706 0.146 273.8);
+}
+
+/* ---------------------------------------------------------------------------
+   Type roles. Archivo is set narrow (wdth 87) and heavy for display, which is
+   how fleet and depot lettering is drawn. JetBrains Mono carries the codes:
+   product grades, UN numbers, addresses, hours.
+--------------------------------------------------------------------------- */
+
+/*
+ * These set family, width, weight, and tracking only. Line height stays with
+ * the `leading-*` class at the call site: Tailwind sorts `text-*` after custom
+ * utilities, so a line-height declared here would lose to the size class.
+ */
+@utility headline {
+  font-family: var(--font-display);
+  font-stretch: 87%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/*
+ * The counterweight to `headline`. Archivo carries a real width axis, so the
+ * two halves of the tagline can be set narrow-and-heavy against wide-and-light
+ * rather than reaching for a second typeface or a colour change.
+ */
+@utility headline-wide {
+  font-family: var(--font-display);
+  font-stretch: 115%;
+  font-weight: 300;
+  letter-spacing: -0.005em;
+}
+
+@utility subhead {
+  font-family: var(--font-display);
+  font-stretch: 92%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility code-label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One page-load sequence, used only in the hero. Reduced motion is honoured by
+   the global block at the end of this file. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  /*
+   * Links carry no ring styling of their own, and the default focus colour is
+   * invisible on the indigo bands. Volt reads on both grounds.
+   */
+  a:focus-visible {
+    outline: 2px solid var(--color-volt-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-volt-500);
+    color: var(--color-volt-950);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
